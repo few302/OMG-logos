@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>尝巾长襟常LOGO同化魔法棒(*≧▽≦)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#CCCFE1',
+                        secondary: '#8A8B90',
+                    },
+                    fontFamily: {
+                        sans: ['Arial', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'glow': '0 0 10px #CCCFE1, 0 0 20px #CCCFE1',
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .text-shadow {
+                text-shadow: 0 0 5px #CCCFE1;
+            }
+            .border-glow {
+                box-shadow: 0 0 5px #CCCFE1, 0 0 10px #CCCFE1;
+            }
+            .btn-glow:hover {
+                box-shadow: 0 0 10px #CCCFE1, 0 0 20px #CCCFE1;
+            }
+        }
+        
+        /* 自定义样式 */
+        body {
+            background-color: #f0f0f0;
+            font-family: Arial, sans-serif;
+        }
+        
+        .input-field {
+            border: 2px solid #CCCFE1;
+            transition: all 0.3s ease;
+        }
+        
+        .input-field:focus {
+            outline: none;
+            box-shadow: 0 0 10px #CCCFE1, 0 0 20px #CCCFE1;
+        }
+        
+        .btn-primary {
+            background-color: #CCCFE1;
+            color: #333;
+            border: none;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            background-color: #b8bbcf;
+        }
+        
+        .logo-preview {
+            border: 2px solid #CCCFE1;
+            background-color: white;
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            box-shadow: 0 0 10px #CCCFE1, 0 0 20px #CCCFE1;
+        }
+        
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center p-4">
+    <div class="container max-w-4xl mx-auto glass-effect p-8 border-2 border-primary">
+        <header class="text-center mb-8">
+            <h1 class="text-3xl md:text-4xl font-bold text-primary mb-2 text-shadow" data-lang="title">尝巾长襟常LOGO同化魔法棒(*≧▽≦)</h1>
+            <p class="text-secondary" data-lang="subtitle">输入文字，生成属于你的专属LOGO吧～(*≧▽≦*)</p>
+        </header>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <!-- 输入区域 -->
+            <div class="glass-effect p-6 border-2 border-primary">
+                <div class="flex items-center justify-between mb-4">
+                    <h2 class="text-xl font-bold text-secondary" data-lang="input-title">输入魔法文字(*´▽`*)</h2>
+                    <button id="random-btn" class="btn-primary px-3 py-1 font-bold btn-glow text-sm" data-lang="random-btn">
+                        <i class="fa fa-random mr-1"></i>随机生成
+                    </button>
+                </div>
+                
+                <div class="mb-4">
+                    <label for="top-text" class="block text-secondary mb-2" data-lang="top-text">上方文字 (如: 尝巾):</label>
+                    <input type="text" id="top-text" class="input-field w-full p-2" data-lang-placeholder="top-placeholder" placeholder="请输入上方文字" value="尝巾">
+                </div>
+                
+                <div class="mb-4">
+                    <label for="bottom-text" class="block text-secondary mb-2" data-lang="bottom-text">下方文字 (如: 长襟常):</label>
+                    <input type="text" id="bottom-text" class="input-field w-full p-2" data-lang-placeholder="bottom-placeholder" placeholder="请输入下方文字" value="长襟常">
+                </div>
+                
+                <div class="mb-4">
+                    <label for="text-color" class="block text-secondary mb-2" data-lang="text-color">文字颜色 🎨:</label>
+                    <input type="color" id="text-color" class="input-field w-full h-10" value="#8A8B90">
+                </div>
+                
+                <div class="mb-4">
+                    <label for="circle-color" class="block text-secondary mb-2" data-lang="circle-color">光环颜色 🌈:</label>
+                    <input type="color" id="circle-color" class="input-field w-full h-10" value="#CCCFE1">
+                </div>
+                
+                <button id="generate-btn" class="btn-primary w-full p-3 font-bold btn-glow" data-lang="generate-btn">
+                    <i class="fa fa-magic mr-2"></i>生成LOGO魔法(ﾉ≧∀≦)ﾉ
+                </button>
+            </div>
+            
+            <!-- 预览区域 -->
+            <div class="flex flex-col items-center justify-center">
+                <h2 class="text-xl font-bold text-secondary mb-4 text-center" data-lang="preview-title">LOGO预览(*˘︶˘*).</h2>
+                <div class="logo-preview w-64 h-64 flex items-center justify-center mb-4">
+                    <canvas id="logo-canvas" width="256" height="256"></canvas>
+                </div>
+                <a id="download-btn" class="btn-primary w-full p-3 font-bold text-center btn-glow" href="#" download="我的LOGO.png" style="display: none;" data-lang="download-btn">
+                    <i class="fa fa-download mr-2"></i>下载LOGO( ´▽` )ﾉ
+                </a>
+            </div>
+        </div>
+        
+        <footer class="mt-8 flex justify-between items-center text-secondary">
+            <a href="https://space.bilibili.com/3546379813129005" target="_blank" class="hover:text-primary transition-colors" data-lang="studio">仆仆铃°工作室(*≧▽≦*)</a>
+            <div class="flex items-center">
+                <span class="mr-2" data-lang="language">语言:</span>
+                <select id="language-select" class="input-field p-1">
+                    <option value="zh">中文</option>
+                    <option value="en">English</option>
+                    <option value="ja">日本語</option>
+                </select>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // 全新的本地化随机文案库 - 包含各国本地网络热梗、二次元梗和角色名字
+        const randomTexts = {
+            zh: {
+                top: [
+                    "哈基米", "前方高能", "男人去死", "完结撒花", "不作死就不会死",
+                    "恋爱的酸臭味", "他给的实在太多了", "发疯文学", "阴暗扭曲爬行", "city不city",
+                    "已读乱回", "偷感十足", "蛐蛐", "配享太庙", "斩杀线",
+                    "拜登公式", "王祖贤法案", "白色相簿2", "千恋万花", "夏日口袋"
+                ],
+                bottom: [
+                    "五条悟", "卫宫士郎", "太宰治", "樱木花道", "比企谷八幡",
+                    "白银御行", "桐谷和人", "上条当麻", "艾伦", "迪奥-布兰度",
+                    "远坂凛", "御坂美琴", "亚丝娜", "时崎狂三", "樱岛麻衣",
+                    "薇尔莉特", "间桐樱", "雪之下雪乃", "小鸟游六花", "宫水三叶"
+                ]
+            },
+            en: {
+                top: [
+                    "Vex Bolts Mass Unfollowing", "Locked in Alien", "Troll Face Edits", "Balkan Rage", 
+                    "Mango Phonk", "Jonkler", "That feeling when knee surgery is tomorrow", 
+                    "Let him cook", "Rizz", "Gyatt",
+                    "Skibidi Toilet", "Ohio", "Sigma Male", "Cheugy", "Mid",
+                    "NPC", "Cope", "Seethe", "Dilate", "Touch grass"
+                ],
+                bottom: [
+                    "Gojo Satoru", "Emiya Shirou", "Dazai Osamu", "Sakuragi Hanamichi", "Hikigaya Hachiman",
+                    "Shirogane Miyuki", "Kirito", "Kamijou Touma", "Eren Yeager", "Dio Brando",
+                    "Tohsaka Rin", "Misaka Mikoto", "Asuna", "Kurumi Tokisaki", "Mai Sakurajima",
+                    "Violet Evergarden", "Sakura Matou", "Yukinoshita Yukino", "Rikka Takanashi", "Mitsuha Miyamizu"
+                ]
+            },
+            ja: {
+                top: [
+                    "極度不適切", "新紙幣", "裹金問題", "初老日本", "白いプロジェクト",
+                    "猫ミーム", "侍ヶー", "富士山コンビニ", "バスケットボール", "ブレイクダンス",
+                    "令和米騒動", "二寸越俺", "ビリーバー", "ブリングバンバンボーン", "ファイナルファンタジー",
+                    "ポケットモンスター", "ナルト", "ワンピース", "進撃の巨人", "鬼滅の刃"
+                ],
+                bottom: [
+                    "五条悟", "衛宮士郎", "太宰治", "桜木花道", "比企谷八幡",
+                    "白銀御行", "桐ヶ谷和人", "上条当麻", "エレン", "ディオ・ブランドー",
+                    "遠坂凛", "御坂美琴", "アスナ", "時崎狂三", "桜島麻衣",
+                    "ヴァイオレット・エヴァーガーデン", "間桐桜", "雪ノ下雪乃", "小鳥遊六花", "宮水三葉"
+                ]
+            }
+        };
+        
+        // 多语言支持
+        const translations = {
+            zh: {
+                title: '尝巾长襟常 LOGO 同化魔法棒(*≧▽≦)',
+                subtitle: '输入文字，生成属于你的专属LOGO吧～(*≧▽≦*)',
+                randomBtn: '<i class="fa fa-random mr-1"></i>随机生成',
+                inputTitle: '输入魔法文字(*´▽`*)',
+                topText: '上方文字 (如: 尝巾):',
+                bottomText: '下方文字 (如: 长襟常):',
+                textColor: '文字颜色 🎨:',
+                circleColor: '光环颜色 🌈:',
+                generateBtn: '<i class="fa fa-magic mr-2"></i>生成LOGO魔法(ﾉ≧∀≦)ﾉ',
+                previewTitle: 'LOGO预览(*˘︶˘*).',
+                downloadBtn: '<i class="fa fa-download mr-2"></i>下载LOGO( ´▽` )ﾉ',
+                studio: '仆仆铃°工作室(*≧▽≦*)',
+                language: '语言',
+                topPlaceholder: '请输入上方文字',
+                bottomPlaceholder: '请输入下方文字',
+                generating: '<i class="fa fa-spinner fa-spin mr-2"></i>正在施展魔法...',
+                downloading: '<i class="fa fa-spinner fa-spin mr-2"></i>正在下载...',
+                successMessage: 'LOGO生成成功～(*≧▽≦*)'
+            },
+            en: {
+                title: 'OhMyGoddess LOGO Assimilation Wand(*≧▽≦)',
+                subtitle: 'Enter text to generate your exclusive LOGO～(*≧▽≦*)',
+                randomBtn: '<i class="fa fa-random mr-1"></i>Random Generate',
+                inputTitle: 'Enter Magic Text(*´▽`*)',
+                topText: 'Top Text (e.g: OhMy):',
+                bottomText: 'Bottom Text (e.g: Goddess):',
+                textColor: 'Text Color 🎨:',
+                circleColor: 'Halo Color 🌈:',
+                generateBtn: '<i class="fa fa-magic mr-2"></i>Generate LOGO Magic(ﾉ≧∀≦)ﾉ',
+                previewTitle: 'LOGO Preview(*˘︶˘*).',
+                downloadBtn: '<i class="fa fa-download mr-2"></i>Download LOGO( ´▽` )ﾉ',
+                studio: 'Pupurin°(*≧▽≦*)',
+                language: 'Language',
+                topPlaceholder: 'Please enter top text',
+                bottomPlaceholder: 'Please enter bottom text',
+                generating: '<i class="fa fa-spinner fa-spin mr-2"></i>Castings magic...',
+                downloading: '<i class="fa fa-spinner fa-spin mr-2"></i>Downloading...',
+                successMessage: 'LOGO generated successfully～(*≧▽≦*)'
+            },
+            ja: {
+                title: 'OhMyGoddess LOGO同化魔法の杖(*≧▽≦)',
+                subtitle: 'テキストを入力して専属LOGOを生成しましょう～(*≧▽≦*)',
+                randomBtn: '<i class="fa fa-random mr-1"></i>ランダム生成',
+                inputTitle: '魔法のテキストを入力(*´▽`*)',
+                topText: '上のテキスト (例: OhMy):',
+                bottomText: '下のテキスト (例: Goddess):',
+                textColor: '文字色 🎨:',
+                circleColor: 'ハローカラー 🌈:',
+                generateBtn: '<i class="fa fa-magic mr-2"></i>LOGO魔法を生成(ﾉ≧∀≦)ﾉ',
+                previewTitle: 'LOGOプレビュー(*˘︶˘*).',
+                downloadBtn: '<i class="fa fa-download mr-2"></i>LOGOをダウンロード( ´▽` )ﾉ',
+                studio: 'ぷぷりん°(*≧▽≦*)',
+                language: '言語',
+                topPlaceholder: '上のテキストを入力してください',
+                bottomPlaceholder: '下のテキストを入力してください',
+                generating: '<i class="fa fa-spinner fa-spin mr-2"></i>魔法をかけています...',
+                downloading: '<i class="fa fa-spinner fa-spin mr-2"></i>ダウンロード中...',
+                successMessage: 'LOGOが正常に生成されました～(*≧▽≦*)'
+            }
+        };
+        
+        // 获取DOM元素
+        const topTextInput = document.getElementById('top-text');
+        const bottomTextInput = document.getElementById('bottom-text');
+        const textColorInput = document.getElementById('text-color');
+        const circleColorInput = document.getElementById('circle-color');
+        const generateBtn = document.getElementById('generate-btn');
+        const downloadBtn = document.getElementById('download-btn');
+        const canvas = document.getElementById('logo-canvas');
+        const ctx = canvas.getContext('2d');
+        const languageSelect = document.getElementById('language-select');
+        const randomBtn = document.getElementById('random-btn');
+        
+        // 初始生成LOGO
+        generateLogo();
+        
+        // 生成LOGO函数
+        function generateLogo() {
+            // 获取输入值
+            const topText = topTextInput.value || '尝巾';
+            const bottomText = bottomTextInput.value || '长襟常';
+            const textColor = textColorInput.value;
+            const circleColor = circleColorInput.value;
+            
+            // 清除画布
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            // 设置文字样式
+            ctx.fillStyle = textColor;
+            
+            // 自动调整字体大小
+            let topFontSize = 64;
+            let bottomFontSize = 64;
+            
+            // 测量文字宽度并调整字体大小
+            ctx.font = `bold ${topFontSize}px Arial`;
+            let topTextWidth = ctx.measureText(topText).width;
+            while (topTextWidth > 180 && topFontSize > 24) {
+                topFontSize -= 4;
+                ctx.font = `bold ${topFontSize}px Arial`;
+                topTextWidth = ctx.measureText(topText).width;
+            }
+            
+            ctx.font = `bold ${bottomFontSize}px Arial`;
+            let bottomTextWidth = ctx.measureText(bottomText).width;
+            while (bottomTextWidth > 180 && bottomFontSize > 24) {
+                bottomFontSize -= 4;
+                ctx.font = `bold ${bottomFontSize}px Arial`;
+                bottomTextWidth = ctx.measureText(bottomText).width;
+            }
+            
+            // 绘制上方文字（靠左居中，往左一点，超出光环，在光环下方）
+            ctx.textAlign = 'left';
+            ctx.font = `bold ${topFontSize}px Arial`;
+            // 当字体缩小时，文字往下移动以保持视觉平衡
+            const topYOffset = 64 - topFontSize; // 基础字体大小64px，每减小1px，位置下移0.5px
+            ctx.fillText(topText, canvas.width / 2 - 100, canvas.height / 2 - 20 + (topYOffset * 0.5));
+            
+            // 绘制圆圈（更粗，向外发光）
+            ctx.beginPath();
+            ctx.ellipse(canvas.width / 2, canvas.height / 2, canvas.width * 0.4, canvas.height * 0.3, 0, 0, Math.PI * 2);
+            ctx.strokeStyle = circleColor;
+            ctx.lineWidth = 12; // 进一步增加线条宽度
+            
+            // 添加发光效果
+            ctx.shadowColor = circleColor;
+            ctx.shadowBlur = 15;
+            
+            ctx.stroke();
+            
+            // 重置阴影设置，避免影响下方文字
+            ctx.shadowBlur = 0;
+            
+            // 绘制下方文字（靠右居中，再往右更多一点，超出光环，在光环上方）
+            ctx.textAlign = 'right';
+            ctx.font = `bold ${bottomFontSize}px Arial`;
+            // 当字体缩小时，文字往上移动以保持视觉平衡
+            const bottomYOffset = 64 - bottomFontSize; // 基础字体大小64px，每减小1px，位置上移0.5px
+            ctx.fillText(bottomText, canvas.width / 2 + 120, canvas.height / 2 + 60 - (bottomYOffset * 0.5));
+            
+            // 显示下载按钮
+            downloadBtn.style.display = 'block';
+            
+            // 更新下载链接
+            downloadBtn.href = canvas.toDataURL('image/png');
+        }
+        
+        // 切换语言函数
+        function changeLanguage(lang) {
+            const currentLang = translations[lang];
+            
+            // 更新所有带data-lang属性的元素（使用innerHTML）
+            document.querySelectorAll('[data-lang="title"]').forEach(el => {
+                el.innerHTML = currentLang.title;
+            });
+            document.querySelectorAll('[data-lang="subtitle"]').forEach(el => {
+                el.innerHTML = currentLang.subtitle;
+            });
+            document.querySelectorAll('[data-lang="studio"]').forEach(el => {
+                el.innerHTML = currentLang.studio;
+            });
+            document.querySelectorAll('[data-lang="language"]').forEach(el => {
+                el.innerHTML = currentLang.language;
+            });
+            document.querySelectorAll('[data-lang="generate-btn"]').forEach(el => {
+                el.innerHTML = currentLang.generateBtn;
+            });
+            document.querySelectorAll('[data-lang="download-btn"]').forEach(el => {
+                el.innerHTML = currentLang.downloadBtn;
+            });
+            document.querySelectorAll('[data-lang="random-btn"]').forEach(el => {
+                el.innerHTML = currentLang.randomBtn;
+            });
+            
+            // 更新使用textContent的元素
+            document.querySelector('h2[data-lang="input-title"]').textContent = currentLang.inputTitle;
+            document.querySelector('h2[data-lang="preview-title"]').textContent = currentLang.previewTitle;
+            document.querySelector('label[for="top-text"]').textContent = currentLang.topText;
+            document.querySelector('label[for="bottom-text"]').textContent = currentLang.bottomText;
+            document.querySelector('label[for="text-color"]').textContent = currentLang.textColor;
+            document.querySelector('label[for="circle-color"]').textContent = currentLang.circleColor;
+            
+            // 更新placeholder
+            document.getElementById('top-text').placeholder = currentLang.topPlaceholder;
+            document.getElementById('bottom-text').placeholder = currentLang.bottomPlaceholder;
+            
+            // 更新下载文件名
+            if (lang === 'zh') {
+                downloadBtn.download = '我的LOGO.png';
+            } else if (lang === 'en') {
+                downloadBtn.download = 'MyLOGO.png';
+            } else if (lang === 'ja') {
+                downloadBtn.download = '私のLOGO.png';
+            }
+            
+            // 更新页面标题
+            document.title = currentLang.title;
+        }
+        
+        // 语言选择事件
+        languageSelect.addEventListener('change', function() {
+            changeLanguage(this.value);
+        });
+        
+        // 生成按钮点击事件
+        generateBtn.addEventListener('click', function() {
+            const currentLang = languageSelect.value;
+            // 添加生成动画效果
+            generateBtn.innerHTML = translations[currentLang].generating;
+            generateBtn.disabled = true;
+            
+            setTimeout(function() {
+                // 添加LOGO翻转动效
+                const logoPreview = document.querySelector('.logo-preview');
+                logoPreview.style.transition = 'transform 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55)';
+                logoPreview.style.transform = 'scaleX(0)';
+                
+                setTimeout(() => {
+                    // 确保宽度完全减小到0后再生成新LOGO
+                    setTimeout(() => {
+                        generateLogo();
+                        logoPreview.style.transform = 'scaleX(1)';
+                        generateBtn.innerHTML = translations[currentLang].generateBtn;
+                        generateBtn.disabled = false;
+                    }, 50);
+                }, 250);
+            }, 500);
+        });
+        
+        // 移除实时预览，只在点击生成按钮时更新
+        
+        // 下载按钮点击事件
+        downloadBtn.addEventListener('click', function() {
+            const currentLang = languageSelect.value;
+            // 添加下载动画效果
+            downloadBtn.innerHTML = translations[currentLang].downloading;
+            downloadBtn.disabled = true;
+            
+            setTimeout(function() {
+                downloadBtn.innerHTML = translations[currentLang].downloadBtn;
+                downloadBtn.disabled = false;
+            }, 1000);
+        });
+        
+        // 随机生成文字函数
+        function generateRandomText() {
+            const currentLang = languageSelect.value;
+            const texts = randomTexts[currentLang];
+            
+            if (texts) {
+                const randomTop = texts.top[Math.floor(Math.random() * texts.top.length)];
+                const randomBottom = texts.bottom[Math.floor(Math.random() * texts.bottom.length)];
+                
+                topTextInput.value = randomTop;
+                bottomTextInput.value = randomBottom;
+            }
+        }
+        
+        // 随机生成按钮事件
+        randomBtn.addEventListener('click', generateRandomText);
+        
+        // 初始化语言
+        changeLanguage('zh');
+    </script>
+</body>
+</html>
