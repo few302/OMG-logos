@@ -72,6 +72,17 @@
             box-shadow: 0 0 10px #CCCFE1, 0 0 20px #CCCFE1;
         }
         
+        .logo-preview.transparent-bg {
+            background-image: 
+                linear-gradient(45deg, #f0f0f0 25%, transparent 25%), 
+                linear-gradient(-45deg, #f0f0f0 25%, transparent 25%),
+                linear-gradient(45deg, transparent 75%, #f0f0f0 75%),
+                linear-gradient(-45deg, transparent 75%, #f0f0f0 75%);
+            background-size: 20px 20px;
+            background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+            background-color: white;
+        }
+        
         .glass-effect {
             background: rgba(255, 255, 255, 0.7);
             backdrop-filter: blur(10px);
@@ -84,7 +95,8 @@
     <div class="container max-w-4xl mx-auto glass-effect p-8 border-2 border-primary">
         <header class="text-center mb-8">
             <h1 class="text-3xl md:text-4xl font-bold text-primary mb-2 text-shadow" data-lang="title">尝巾长襟常LOGO同化魔法棒(*≧▽≦)</h1>
-            <p class="text-secondary" data-lang="subtitle">输入文字，生成属于你的专属LOGO吧～(*≧▽≦*)</p>
+            <p class="text-secondary" data-lang="subtitle">生成你哒尝巾长襟常风味LOGO叭～(*≧▽≦*)</p>
+            <p id="avatar-tip" class="text-pink-400 text-sm mb-4">如果要作为头像，请选择「白色背景」哦~</p>
         </header>
         
         <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
@@ -125,6 +137,20 @@
             <!-- 预览区域 -->
             <div class="flex flex-col items-center justify-center">
                 <h2 class="text-xl font-bold text-secondary mb-4 text-center" data-lang="preview-title">LOGO预览(*˘︶˘*).</h2>
+                <div class="w-full mb-4">
+                    <div class="flex items-center justify-center">
+                        <div class="flex border-2 border-primary rounded-none overflow-hidden">
+                            <label class="cursor-pointer">
+                                <input type="radio" name="background-toggle" value="0" class="sr-only" checked>
+                                <div class="px-4 py-2 bg-primary text-white text-sm font-medium hover:bg-opacity-90 transition-colors" data-lang="no-background">无背景</div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="background-toggle" value="1" class="sr-only">
+                                <div class="px-4 py-2 bg-white text-secondary text-sm font-medium hover:bg-gray-100 transition-colors" data-lang="white-background">白色背景</div>
+                            </label>
+                        </div>
+                    </div>
+                </div>
                 <div class="logo-preview w-64 h-64 flex items-center justify-center mb-4">
                     <canvas id="logo-canvas" width="256" height="256"></canvas>
                 </div>
@@ -199,7 +225,7 @@
         const translations = {
             zh: {
                 title: '尝巾长襟常 LOGO 同化魔法棒(*≧▽≦)',
-                subtitle: '输入文字，生成属于你的专属LOGO吧～(*≧▽≦*)',
+                subtitle: '生成你哒尝巾长襟常风味LOGO叭～(*≧▽≦*)',
                 randomBtn: '<i class="fa fa-random mr-1"></i>随机生成',
                 inputTitle: '输入魔法文字(*´▽`*)',
                 topText: '上方文字 (如: 尝巾):',
@@ -215,7 +241,9 @@
                 bottomPlaceholder: '请输入下方文字',
                 generating: '<i class="fa fa-spinner fa-spin mr-2"></i>正在施展魔法...',
                 downloading: '<i class="fa fa-spinner fa-spin mr-2"></i>正在下载...',
-                successMessage: 'LOGO生成成功～(*≧▽≦*)'
+                successMessage: 'LOGO生成成功～(*≧▽≦*)',
+                noBackground: '无背景',
+                whiteBackground: '白色背景'
             },
             en: {
                 title: 'OhMyGoddess LOGO Assimilation Wand(*≧▽≦)',
@@ -235,7 +263,9 @@
                 bottomPlaceholder: 'Please enter bottom text',
                 generating: '<i class="fa fa-spinner fa-spin mr-2"></i>Castings magic...',
                 downloading: '<i class="fa fa-spinner fa-spin mr-2"></i>Downloading...',
-                successMessage: 'LOGO generated successfully～(*≧▽≦*)'
+                successMessage: 'LOGO generated successfully～(*≧▽≦*)',
+                noBackground: 'No Background',
+                whiteBackground: 'White Background'
             },
             ja: {
                 title: 'OhMyGoddess LOGO同化魔法の杖(*≧▽≦)',
@@ -255,7 +285,9 @@
                 bottomPlaceholder: '下のテキストを入力してください',
                 generating: '<i class="fa fa-spinner fa-spin mr-2"></i>魔法をかけています...',
                 downloading: '<i class="fa fa-spinner fa-spin mr-2"></i>ダウンロード中...',
-                successMessage: 'LOGOが正常に生成されました～(*≧▽≦*)'
+                successMessage: 'LOGOが正常に生成されました～(*≧▽≦*)',
+                noBackground: 'No Background',
+                whiteBackground: 'White Background'
             }
         };
         
@@ -270,6 +302,7 @@
         const ctx = canvas.getContext('2d');
         const languageSelect = document.getElementById('language-select');
         const randomBtn = document.getElementById('random-btn');
+        const backgroundToggle = document.querySelector('input[name="background-toggle"]');
         
         // 初始生成LOGO
         generateLogo();
@@ -281,9 +314,16 @@
             const bottomText = bottomTextInput.value || '长襟常';
             const textColor = textColorInput.value;
             const circleColor = circleColorInput.value;
+            const hasWhiteBackground = document.querySelector('input[name="background-toggle"]:checked').value == 1;
             
             // 清除画布
             ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            // 如果选择白色背景，填充白色
+            if (hasWhiteBackground) {
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+            }
             
             // 设置文字样式
             ctx.fillStyle = textColor;
@@ -368,6 +408,14 @@
             document.querySelectorAll('[data-lang="download-btn"]').forEach(el => {
                 el.innerHTML = currentLang.downloadBtn;
             });
+            
+            // 控制头像提示的显示
+            const avatarTip = document.getElementById('avatar-tip');
+            if (lang === 'zh') {
+                avatarTip.style.display = 'block';
+            } else {
+                avatarTip.style.display = 'none';
+            }
             document.querySelectorAll('[data-lang="random-btn"]').forEach(el => {
                 el.innerHTML = currentLang.randomBtn;
             });
@@ -392,6 +440,10 @@
             } else if (lang === 'ja') {
                 downloadBtn.download = '私のLOGO.png';
             }
+            
+            // 更新背景切换按钮文本
+            document.querySelector('[data-lang="no-background"]').textContent = currentLang.noBackground;
+            document.querySelector('[data-lang="white-background"]').textContent = currentLang.whiteBackground;
             
             // 更新页面标题
             document.title = currentLang.title;
@@ -459,8 +511,41 @@
         // 随机生成按钮事件
         randomBtn.addEventListener('click', generateRandomText);
         
+        // 背景切换事件
+        document.querySelectorAll('input[name="background-toggle"]').forEach(radio => {
+            radio.addEventListener('change', function() {
+                // 更新按钮样式
+                document.querySelectorAll('input[name="background-toggle"]').forEach(input => {
+                    const label = input.parentElement;
+                    const div = label.querySelector('div');
+                    if (input.checked) {
+                        div.classList.remove('bg-white', 'text-secondary', 'hover:bg-gray-100');
+                        div.classList.add('bg-primary', 'text-white', 'hover:bg-opacity-90');
+                    } else {
+                        div.classList.remove('bg-primary', 'text-white', 'hover:bg-opacity-90');
+                        div.classList.add('bg-white', 'text-secondary', 'hover:bg-gray-100');
+                    }
+                });
+                
+                // 更新预览背景样式
+                const logoPreview = document.querySelector('.logo-preview');
+                const hasWhiteBackground = document.querySelector('input[name="background-toggle"]:checked').value == 1;
+                if (hasWhiteBackground) {
+                    logoPreview.classList.remove('transparent-bg');
+                } else {
+                    logoPreview.classList.add('transparent-bg');
+                }
+                
+                generateLogo();
+            });
+        });
+        
         // 初始化语言
         changeLanguage('zh');
+        
+        // 初始化预览背景
+        const logoPreview = document.querySelector('.logo-preview');
+        logoPreview.classList.add('transparent-bg');
     </script>
 </body>
 </html>
